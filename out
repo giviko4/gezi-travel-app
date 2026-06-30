@@ -1,0 +1,76 @@
+95:const parseDurationMinutes = (durationStr?: string): number => {
+99:    const value = parseFloat(match[1]);
+150:                    const data = JSON.parse(cached);
+175:                            const data = JSON.parse(cachedStr);
+316:                    appData = JSON.parse(cachedDataStr);
+436:                    appData = JSON.parse(cachedDataStr);
+556:            return saved ? parseInt(saved, 10) : 0;
+668:                                const parsed = JSON.parse(cachedData);
+669:                                if (parsed.userProfile) {
+670:                                    setUserProfile(parsed.userProfile);
+673:                                if (parsed.tours) setTours(parsed.tours);
+674:                                if (parsed.partners) setPartners(parsed.partners);
+675:                                if (parsed.bookings) setBookings(parsed.bookings);
+676:                                if (parsed.favorites) setFavorites(parsed.favorites);
+677:                                if (parsed.wishlists) setWishlists(parsed.wishlists);
+678:                                if (parsed.notifications) setNotifications(parsed.notifications);
+679:                                if (parsed.messages) setMessagesCache(parsed.messages);
+711:                                    const parsed = JSON.parse(cachedData);
+712:                                    if (parsed.userProfile) setUserProfile(parsed.userProfile);
+806:                            if (t && t.duration) durationMins = parseDurationMinutes(t.duration);
+1211:    const parseBookingReschedule = (b: any) => {
+1270:                const parsed = JSON.parse(cachedData);
+1271:                if (parsed.userProfile?.role) cachedRole = normalizeRole(parsed.userProfile.role) || parsed.userProfile.role;
+1272:                if (Array.isArray(parsed.bookings) && parsed.bookings.length > 0) bookingsEmptyOrMissing = false;
+1273:                if (Array.isArray(parsed.notifications) && parsed.notifications.length > 0) notificationsEmptyOrMissing = false;
+1315:                            const parsed = JSON.parse(cachedData);
+1316:                            if (parsed.userProfile) setUserProfile(parsed.userProfile);
+1317:                            if (parsed.tours) setTours(parsed.tours);
+1318:                            if (parsed.partners) setPartners(parsed.partners);
+1319:                            if (parsed.bookings) setBookings(parsed.bookings);
+1320:                            if (parsed.notifications) setNotifications(parsed.notifications);
+1321:                            if (parsed.messages) setMessagesCache(parsed.messages);
+1322:                            if (parsed.favorites) setFavorites(parsed.favorites);
+1323:                            if (parsed.wishlists) setWishlists(parsed.wishlists);
+1347:                            const parsed = JSON.parse(cachedData);
+1348:                            if (parsed.userProfile) setUserProfile(parsed.userProfile);
+1349:                            if (parsed.tours) setTours(parsed.tours);
+1350:                            if (parsed.partners) setPartners(parsed.partners);
+1351:                            if (parsed.bookings) setBookings(parsed.bookings);
+1352:                            if (parsed.notifications) setNotifications(parsed.notifications);
+1353:                            if (parsed.messages) setMessagesCache(parsed.messages);
+1354:                            if (parsed.favorites) setFavorites(parsed.favorites);
+1355:                            if (parsed.wishlists) setWishlists(parsed.wishlists);
+1383:                    const parsed = JSON.parse(cachedData);
+1384:                    if (parsed.userProfile) setUserProfile(parsed.userProfile);
+1385:                    if (parsed.tours) setTours(parsed.tours);
+1386:                    if (parsed.partners) setPartners(parsed.partners);
+1387:                    if (parsed.bookings) setBookings(parsed.bookings);
+1388:                    if (parsed.notifications) setNotifications(parsed.notifications);
+1389:                    if (parsed.messages) setMessagesCache(parsed.messages);
+1390:                    if (parsed.favorites) setFavorites(parsed.favorites);
+1391:                    if (parsed.wishlists) setWishlists(parsed.wishlists);
+1435:                        const parsed = JSON.parse(cachedData);
+1436:                        if (parsed.userProfile) {
+1437:                            setUserProfile(parsed.userProfile);
+1440:                        setTours(parsed.tours || []);
+1441:                        setPartners(parsed.partners || []);
+1442:                        setBookings(parsed.bookings || []);
+1443:                        setNotifications(parsed.notifications || []);
+1444:                        setMessagesCache(parsed.messages || []);
+1445:                        setFavorites(parsed.favorites || []);
+1446:                        setWishlists(parsed.wishlists || []);
+1477:                    const { time, code } = JSON.parse(lastError);
+1651:                    try { existingCache = JSON.parse(existingCacheStr); } catch(e) {}
+2135:                const appData = JSON.parse(cachedDataStr);
+2185:                    const appData = JSON.parse(cachedDataStr);
+2285:                const appData = JSON.parse(cachedDataStr);
+2304:                    const appData = JSON.parse(cachedDataStr);
+2484:                    const appData = JSON.parse(cachedDataStr);
+2672:                    const appData = JSON.parse(cachedDataStr);
+2726:                    const appData = JSON.parse(cachedDataStr);
+2779:        if (lastRequested && (now - parseInt(lastRequested)) < 120000) { // 2 minutes
+2780:            const secondsLeft = Math.ceil((120000 - (now - parseInt(lastRequested))) / 1000);
+3013:                        mapped = parseBookingReschedule({
+3357:                            const appData = JSON.parse(cachedDataStr);
+3579:                        const itinerary = JSON.parse(localStorage.getItem('itinerary') || '[]');

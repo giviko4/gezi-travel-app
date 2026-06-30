@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+    <title>Gezi - Connect with Locals</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.2.0",
+    "react/": "https://esm.sh/react@18.2.0/",
+    "react-dom": "https://esm.sh/react-dom@18.2.0",
+    "react-dom/": "https://esm.sh/react-dom@18.2.0/",
+    "recharts": "https://esm.sh/recharts@2.12.3?deps=react@18.2.0,react-dom@18.2.0",
+    "@supabase/supabase-js": "https://esm.sh/@supabase/supabase-js@2.39.8",
+    "leaflet": "https://unpkg.com/leaflet@1.9.4/dist/leaflet-src.esm.js",
+    "react-leaflet": "https://esm.sh/react-leaflet@4.2.1?deps=leaflet@1.9.4,react@18.2.0,react-dom@18.2.0",
+    "@google/genai": "https://esm.sh/@google/genai@^1.40.0"
+  }
+}
+</script>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        html.scanner-active,
+        body.scanner-active {
+            --ion-background-color: transparent !important;
+            background: transparent !important;
+            background-color: transparent !important;
+        }
+        body.scanner-active #root,
+        body.scanner-active .partner-mode,
+        body.scanner-active div.bg-white,
+        body.scanner-active div.dark\:bg-\[\#09090b\] {
+            background: transparent !important;
+            background-color: transparent !important;
+        }
+        body.scanner-active .partner-mode > *,
+        body.scanner-active div.bg-white > *,
+        body.scanner-active div.dark\:bg-\[\#09090b\] > * {
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+        :root {
+            --bg-main: #FFFFFF;
+            --bg-surface: #FFFFFF;
+            --border-color: rgba(0, 0, 0, 0.08);
+            --text-main: #000000;
+        }
+
+        .dark {
+            --bg-main: #000000;
+            --bg-surface: #111111;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --text-main: #FFFFFF;
+        }
+
+        /* GLOBAL SCROLLBAR HIDING */
+        * {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+        *::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Opera */
+        }
+
+        .force-text-white { color: #ffffff !important; }
+        
+        html:not(.dark) .bg-primary .text-white,
+        html:not(.dark) .bg-zinc-900 .text-white,
+        html:not(.dark) .bg-zinc-800 .text-white,
+        html:not(.dark) .bg-red-500 .text-white,
+        html:not(.dark) .bg-black .text-white {
+            color: #ffffff;
+        }
+        
+        body, .bg-background-dark, .bg-surface-dark {
+            /* Transition removed to prevent flashing during navigation */
+        }
+        
+        .leaflet-pane { z-index: 10 !important; }
+        .leaflet-top, .leaflet-bottom { z-index: 20 !important; }
+
+        /* Custom Pulse Keyframes */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.33); }
+            80%, 100% { opacity: 0; }
+        }
+        .animate-pulse-ring {
+            animation: pulse-ring 1.5s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        .animate-shimmer {
+            animation: shimmer 2s infinite;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#297a76",
+                        "accent-gold": "#C2A24F",
+                        "accent-green": "#86E3A8",
+                        "background-dark": "var(--bg-main)",
+                        "surface-dark": "var(--bg-surface)",
+                        "border-light": "var(--border-color)",
+                    },
+                    fontFamily: {
+                        "sans": ["Plus Jakarta Sans", "Noto Sans Georgian", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "xl": "1rem",
+                        "2xl": "1.5rem",
+                        "3xl": "2rem",
+                    },
+                    animation: {
+                        "view-open": "viewOpen 0.4s cubic-bezier(0.16, 1, 0.3, 1)",
+                        "view-close": "viewClose 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards",
+                        "pulse-slow": "pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+                        "scanner-laser": "laserScanUp 2.5s linear infinite",
+                    },
+                    keyframes: {
+                        laserScanUp: {
+                            "0%": { transform: "translateY(256px)" },
+                            "100%": { transform: "translateY(-176px)" }
+                        },
+                        viewOpen: {
+                            "0%": { opacity: "0", transform: "translateY(10px) scale(0.98)" },
+                            "100%": { opacity: "1", transform: "translateY(0) scale(1)" }
+                        },
+                        viewClose: {
+                            "0%": { opacity: "1", transform: "translateY(0) scale(1)" },
+                            "100%": { opacity: "0", transform: "translateY(10px) scale(0.98)" }
+                        },
+                        pulse: {
+                            "0%, 100%": { opacity: "1" },
+                            "50%": { opacity: ".5" }
+                        }
+                    }
+                },
+            },
+        }
+    </script>
+    <style type="text/tailwindcss">
+            [data-sonner-toast] {
+                border: 1px solid rgba(255, 255, 255, 0.1) !important;
+                border-radius: 1.5rem !important;
+                margin-top: 2rem !important;
+            }
+            [data-sonner-toast] [data-icon] {
+                margin-right: 12px !important;
+            }
+        @layer base {
+            ::-webkit-scrollbar { display: none; }
+            html, body {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+                background: var(--bg-main);
+                touch-action: pan-y;
+                -webkit-tap-highlight-color: transparent;
+            }
+            body {
+                @apply selection:bg-primary/30 selection:text-white antialiased;
+                color: var(--text-main);
+            }
+        }
+        @layer utilities {
+            .glass-effect {
+                background: rgba(12, 12, 14, 0.85);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                border-top: 1px solid var(--border-color);
+            }
+            html:not(.dark) .glass-effect { background: rgba(255, 255, 255, 0.85); }
+            .glass-panel {
+                background: rgba(22, 22, 24, 0.6);
+                backdrop-filter: blur(12px);
+                border: 1px solid var(--border-color);
+            }
+            html:not(.dark) .glass-panel { background: rgba(255, 255, 255, 0.6); }
+            .card-gradient { background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 60%, rgba(0, 0, 0, 0) 100%); }
+            .stat-card { @apply bg-surface-dark border border-border-light rounded-3xl p-5 shadow-lg; }
+            .input-field { @apply bg-surface-dark border border-border-light w-full h-14 rounded-2xl px-5 placeholder:text-zinc-600 focus:border-primary/50 focus:ring-1 focus:ring-primary/50 outline-none transition-all font-medium; }
+            
+            .partner-mode input,
+            .partner-mode textarea,
+            .partner-mode select,
+            .partner-mode .input-field,
+            .partner-mode [class*="focus-within:"] {
+                transition: border-color 200ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1) !important;
+            }
+
+            .partner-mode input:focus,
+            .partner-mode textarea:focus,
+            .partner-mode select:focus,
+            .partner-mode .input-field:focus,
+            .partner-mode .input-field:focus-within {
+                border-color: rgba(255, 255, 255, 0.35) !important;
+                box-shadow: none !important;
+                outline: none !important;
+            }
+
+            .no-scrollbar::-webkit-scrollbar { display: none; }
+            .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+            .text-shadow-lg { text-shadow: 0 4px 12px rgba(0,0,0,0.5); }
+        }
+
+        /* RANGE SLIDER FIX FOR DUAL HANDLES */
+        input[type=range].dual-range {
+            pointer-events: none !important;
+        }
+        input[type=range].dual-range::-webkit-slider-thumb {
+            pointer-events: auto !important;
+        }
+        input[type=range].dual-range::-moz-range-thumb {
+            pointer-events: auto !important;
+        }
+
+        /* VIEW TRANSITIONS API SUPPORT */
+        ::view-transition-old(root),
+        ::view-transition-new(root) {
+            animation: none;
+            mix-blend-mode: normal;
+            will-change: clip-path;
+        }
+
+        /* Ensuring the reveal starts from the right layers */
+        ::view-transition-old(root) {
+            z-index: 1;
+        }
+        ::view-transition-new(root) {
+            z-index: 2147483647;
+        }
+    </style>
+</head>
+<body class="bg-background-dark">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>
