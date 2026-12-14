@@ -1,0 +1,12 @@
+{
+  "name": "Gezi",
+  "description": "Georgia's Premier Travel & Local Experience Platform - Connecting travelers with authentic Georgian journeys, culinary masterclasses, and local expertise.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

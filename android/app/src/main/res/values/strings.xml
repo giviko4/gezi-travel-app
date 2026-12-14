@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Gezi</string>
+    <string name="title_activity_main">Gezi</string>
+    <string name="package_name">com.travelgezi.app</string>
+    <string name="custom_url_scheme">com.travelgezi.app</string>
+</resources>
